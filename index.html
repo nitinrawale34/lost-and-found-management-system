@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow student productivity dashboard">
+  <title>StudyFlow | Student Productivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="home"><span class="brand-mark">S</span><span>studyflow<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="dashboard"><span>▦</span> My dashboard</button>
+        <button class="nav-link" data-page="tasks"><span>☷</span> Task details</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Stay on track</b><p>Small steps make big progress. Keep going!</p></div>
+        <div class="profile-mini"><div class="avatar">NR</div><div><b>Student Workspace</b><small>Free account</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageLabel">Overview</b></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-btn" id="themeBtn" aria-label="Toggle color theme">◐</button><div class="avatar small">NR</div></div>
+      </header>
+      <section class="page active" id="page-home">
+        <div class="welcome-row"><div><p class="eyebrow">MONDAY MOTIVATION ✦</p><h1>Make today <span>count.</span></h1><p class="muted">A little progress each day adds up to big results.</p></div><div class="welcome-art"><div class="sun">✦</div><div class="art-note">FOCUS<br><b>ON YOU</b></div><div class="art-orbit"></div></div></div>
+        <div class="hero-strip"><div><span class="pill light-pill">YOUR WEEK AT A GLANCE</span><h2>Turn your plans<br>into progress.</h2><p>Organise your assignments, track your goals and make space for what matters.</p><button class="btn btn-white" data-go="dashboard">Explore dashboard <span>→</span></button></div><div class="hero-graphic"><div class="graphic-circle circle-one"></div><div class="graphic-circle circle-two"></div><div class="check-card"><span>✓</span><div><b>You're doing great!</b><small>Keep your momentum going</small></div></div><div class="mini-stat"><b>78%</b><small>Weekly focus</small></div></div></div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK OVERVIEW</p><h2>Your productivity snapshot</h2></div><button class="text-btn" data-go="dashboard">View dashboard →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">☷</span><span class="trend">This week</span></div><strong id="homeTotal">0</strong><p>Total tasks</p><div class="progress"><i id="homeProgress"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon mint">✓</span><span class="trend green">On track</span></div><strong id="homeDone">0</strong><p>Tasks completed</p><div class="progress mint-progress"><i id="homeDoneProgress"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon peach">◷</span><span class="trend">To do</span></div><strong id="homePending">0</strong><p>Tasks remaining</p><div class="progress peach-progress"><i id="homePendingProgress"></i></div></article>
+        </div>
+        <div class="section-heading lower"><div><p class="eyebrow">UP NEXT</p><h2>Coming up</h2></div><button class="text-btn" data-go="tasks">See all tasks →</button></div>
+        <div class="upcoming-list" id="homeUpcoming"></div>
+      </section>
+      <section class="page" id="page-dashboard">
+        <div class="page-heading"><div><p class="eyebrow">YOUR SPACE</p><h1>My dashboard</h1><p class="muted">A clear view of what you're working towards.</p></div><button class="btn btn-primary" id="addTaskTop">＋ Add new task</button></div>
+        <div class="dashboard-grid">
+          <article class="panel focus-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Weekly performance</h2></div><span class="soft-tag">This week</span></div><div class="performance"><div class="donut" id="donut"><div><b id="completionRate">0%</b><small>completed</small></div></div><div class="performance-copy"><h3 id="performanceTitle">Let's get started!</h3><p id="performanceText">Complete a task to see your progress here.</p><div class="legend"><span><i class="legend-dot purple-dot"></i> Completed</span><span><i class="legend-dot grey-dot"></i> Remaining</span></div></div></div></article>
+          <article class="panel goal-panel"><div class="panel-heading"><div><p class="eyebrow">DAILY GOAL</p><h2>One step at a time</h2></div><span class="goal-star">✦</span></div><div class="goal-number"><b id="goalDone">0</b><span>/ 3 tasks</span></div><div class="goal-bars" id="goalBars"><i></i><i></i><i></i></div><p class="muted small-copy">Finish 3 tasks today to reach your goal.</p></article>
+        </div>
+        <div class="panel task-panel"><div class="panel-heading"><div><p class="eyebrow">TASK OVERVIEW</p><h2>Recent tasks</h2></div><button class="text-btn" data-go="tasks">Manage tasks →</button></div><div id="dashboardTasks"></div></div>
+      </section>
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><p class="eyebrow">STAY ORGANISED</p><h1>Task details</h1><p class="muted">Add, update and complete your study tasks.</p></div><button class="btn btn-primary" id="addTaskBtn">＋ Add new task</button></div>
+        <div class="filter-row"><div class="filters" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all">All tasks</button><button class="filter" data-filter="pending">In progress</button><button class="filter" data-filter="done">Completed</button></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"></div></div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty-state hidden" id="emptyState"><div>✦</div><h3>No tasks found</h3><p>Try another search or add a new task.</p></div>
+      </section>
+      <footer class="footer">Made with focus <span>✦</span> StudyFlow · Week 2 Front-End Application</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="taskForm"><button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button><p class="eyebrow">TASK MANAGER</p><h2 id="modalTitle">Create a task</h2><p class="muted">Break your goals into manageable steps.</p>
+      <input type="hidden" id="taskId">
+      <label for="taskTitle">Task title</label><input id="taskTitle" maxlength="70" required placeholder="e.g. Complete Java assignment">
+      <div class="form-two"><div><label for="taskCategory">Category</label><select id="taskCategory"><option>Study</option><option>Project</option><option>Personal</option><option>Exam</option></select></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div>
+      <label for="taskDue">Due date</label><input id="taskDue" type="date" required>
+      <label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" maxlength="220" placeholder="Add a short note..."></textarea>
+      <button class="btn btn-primary full-btn" type="submit">Save task <span>→</span></button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
